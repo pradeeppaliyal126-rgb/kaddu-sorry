@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merged Password + Inner Page (With Heart Animation)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Satisfy&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#050006;
+            --card: rgba(255,255,255,0.06);
+            --accent:#ff4d6d;
+        }
+        *{box-sizing:border-box}
+        body {
+            margin: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: radial-gradient(circle at 10% 10%, #110012 0%, var(--bg) 40%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* LOCK SCREEN */
+        #lockScreen{
+            position: fixed;
+            inset:0;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            gap:12px;
+            background: rgba(0,0,0,0.75);
+            z-index:9999;
+            text-align:center;
+            padding:20px;
+        }
+
+        #lockScreen h1{font-size:30px;margin:0}
+
+        /* Password input wrapper */
+        .pass-wrap{position:relative;width:260px}
+        #passInput{
+            width:100%;
+            padding:14px 48px 14px 14px;
+            border-radius:12px;
+            border:1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.06);
+            color:white;
+            font-size:16px;
+            text-align:left;
+            outline:none;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Heart toggle */
+        #togglePass{
+            position:absolute; right:12px; top:50%; transform:translateY(-50%);
+            cursor:pointer; font-size:20px; opacity:0.95; user-select:none;
+            display:inline-flex; align-items:center; justify-content:center;
+        }
+
+        /* Heart glow animation */
+        @keyframes heartGlow {
+            0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,80,110,0)); }
+            40% { transform: scale(1.08); filter: drop-shadow(0 0 18px rgba(255,80,110,0.45)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,80,110,0)); }
+        }
+        @keyframes pulseSoft {
+            0%{box-shadow:0 0 0 rgba(255,255,255,0)}
+            50%{box-shadow:0 0 12px rgba(255,80,110,0.12)}
+            100%{box-shadow:0 0 0 rgba(255,255,255,0)}
+        }
+
+        #togglePass.animated{animation: heartGlow 1.8s infinite ease-in-out}
+
+        button.btn{
+            margin-top:6px; padding:10px 18px; border-radius:10px; border:none; cursor:pointer;
+            background: linear-gradient(90deg,var(--accent), #ff6b86); color:white; font-weight:600;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+        }
+
+        #errorMsg{color:#ff8095; display:none}
+
+        /* MAIN PAGE */
+        #mainPage{display:none; padding:24px; min-height:100vh; position:relative; z-index:1}
+        .card{max-width:780px;margin:32px auto;padding:18px;border-radius:14px;background:var(--card);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.06)}
+        .hero-heading{font-size:28px;text-align:center;margin-top:12px}
+        .letter{white-space:pre-line; line-height:1.6; font-size:16px}
+
+        /* Floating hearts */
+        .floating-hearts-container{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+        .floating-heart{position:absolute; bottom:-60px; font-size:28px; opacity:0.9; transform:translateY(0); animation: floatUp linear forwards}
+        @keyframes floatUp{
+            0%{transform:translateY(0) scale(1); opacity:0}
+            10%{opacity:1}
+            100%{transform:translateY(-130vh) scale(1.6); opacity:0}
+        }
+
+        /* small responsive tweaks */
+        @media (max-width:420px){
+            #passInput{font-size:15px}
+            .card{margin:18px}
+        }
+
+        /* subtle center heart behind content */
+        .center-heart{position:fixed;left:50%;top:22%;transform:translateX(-50%);font-size:140px;opacity:0.03;pointer-events:none;z-index:0}
+    </style>
+</head>
+<body>
+
+    <!-- Floating decorative large heart (very subtle) -->
+    <div class="center-heart">❤️</div>
+
+    <!-- PASSWORD SCREEN -->
+    <div id="lockScreen">
+        <h1>Meri Pyaari Kaddu</h1>
+        <div style="font-size:72px; margin:6px 0 10px 0; animation: heartGlow 2s infinite;">❤️</div>
+
+        <div class="pass-wrap">
+            <input id="passInput" type="password" placeholder="Enter password..." aria-label="Password" style="text-align:center;">
+            <span id="togglePass" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:32px; z-index:50; pointer-events:auto; padding:10px; display:flex; align-items:center; justify-content:center;">👁️</span>
+        </div>
+
+        <button class="btn" onclick="checkPass()">Unlock</button>
+        <div id="errorMsg">Wrong password, kaddu… 😭</div>
+
+        <div style="margin-top:14px;font-size:13px;color:rgba(255,255,255,0.6)">Tip: Tap the ❤️ to show/hide password</div>
+    </div>
+
+
+    <!-- MAIN INNER PAGE -->
+    <main id="mainPage">
+        <div class="card">
+            <h2 class="hero-heading">I'm Sorry Payal 💖</h2>
+            <div class="letter">
+Payal,
+
+Main seedhe point pe aata hoon.
+Maine galti ki hai… aur main uske liye sach me sharminda hoon.
+
+Tumhari ID bina puche apne phone me login karna,
+fir tum par shaq karna…
+ye sab mujhe bilkul nahi karna chahiye tha.
+
+Aur tumhe rulaya — ye sab soch kar bhi bura lagta hai.  
+Tum hamesha mere sath acchi rahi… aur maine galti ki.
+
+Trust toot jaye to dono hurt hote hain,  
+aur mujhe pata hai galti meri thi.
+
+Bas ek chance chahiye sab sahi karne ka…
+
+<div style="font-family:'Satisfy',cursive;font-size:22px;margin-top:12px;">I love you,  
+– your Pradeep</div>
+            </div>
+
+            <!-- Reply box -->
+            <div style="margin-top:18px">
+                <textarea id="replyMessage" placeholder="Payal, type your reply here..." style="width:100%;min-height:110px;padding:12px;border-radius:10px;border:none;outline:none;background:rgba(255,255,255,0.03);color:white"></textarea>
+                <div style="display:flex;gap:12px;align-items:center;margin-top:10px">
+                    <button class="btn" onclick="sendReply()">Send Reply via WhatsApp</button>
+                    <button class="btn" onclick="document.getElementById('replyMessage').value=''" style="background:#444">Clear</button>
+                    <div style="margin-left:auto;color:rgba(255,255,255,0.6);font-size:13px">Will open WhatsApp for +91 8826602825</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <!-- Floating hearts container -->
+    <div class="floating-hearts-container" id="hearts"></div>
+
+
+    <script>
+        // Toggle password using eye icon
+function togglePassword() {
+    const input = document.getElementById('passInput');
+    const icon = document.getElementById('togglePass');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = '🙈';
+    } else {
+        input.type = 'password';
+        icon.textContent = '👁️';
+    }
+}
+
+document.getElementById('togglePass').addEventListener('click', togglePassword);
+
+// Password check (original password preserved)
+        function checkPass(){
+            const val = document.getElementById('passInput').value;
+            const correct = 'kaddu@2326';
+            if(val === correct){
+                document.getElementById('lockScreen').style.display = 'none';
+                document.getElementById('mainPage').style.display = 'block';
+                // create a few quick hearts on unlock
+                for(let i=0;i<6;i++) setTimeout(createHeart, i*150);
+            } else {
+                const e = document.getElementById('errorMsg');
+                e.style.display = 'block';
+                setTimeout(()=> e.style.display='none', 2400);
+                // small shake animation
+                const s = document.getElementById('lockScreen');
+                s.animate([
+                    {transform:'translateX(0)'}, {transform:'translateX(-8px)'}, {transform:'translateX(8px)'}, {transform:'translateX(-6px)'}, {transform:'translateX(0)'}
+                ], {duration:420});
+            }
+        }
+
+        // WhatsApp reply
+        function sendReply(){
+            const input = document.getElementById('replyMessage');
+            const text = input.value.trim();
+            if(!text){ alert('Please write a sweet message first 😊'); input.focus(); return; }
+            const phone = '918826602825';
+            const finalMessage = text + "\n\n— Reply from Payal (via webpage)";
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(finalMessage)}`;
+            window.open(url, '_blank');(url, '_blank');
+        }
+
+        // Floating hearts generator
+        const container = document.getElementById('hearts');
+        function createHeart(){
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerText = '❤️';
+            const size = Math.random()*26 + 16; // 16 - 42px
+            heart.style.fontSize = size+'px';
+            heart.style.left = Math.random()*100 + 'vw';
+            const dur = (Math.random()*4 + 5).toFixed(2);
+            heart.style.animationDuration = dur + 's';
+            heart.style.opacity = (Math.random()*0.35 + 0.6).toFixed(2);
+            container.appendChild(heart);
+            setTimeout(()=> heart.remove(), (parseFloat(dur)+0.5)*1000);
+        }
+        // create hearts periodically but not too many
+        setInterval(()=>{
+            if(document.getElementById('mainPage').style.display === 'block') createHeart();
+        }, 800);
+
+        // create a few background hearts slowly even while locked
+        setInterval(()=>{ if(Math.random()>0.4) createHeart(); }, 1500);
+    </script>
+</body>
+</html>
